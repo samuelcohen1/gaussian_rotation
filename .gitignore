@@ -21,3 +21,4 @@ results/diffusion_inversion/
 results/geometric_registration/
 results/latent_trajectory/
 results/collapsed_embedding/
+results/collapsed_embedding_regularized/
