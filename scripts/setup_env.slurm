@@ -25,4 +25,20 @@ else
   conda env create -p .conda-env -f environment.yml
 fi
 
-.conda-env/bin/python -c "import torch, torchvision, diffusers, PIL, lpips; print('env ok', torch.__version__)"
+# Keep ~/.local from shadowing the env during the smoke import.
+export PYTHONNOUSERSITE=1
+.conda-env/bin/python - <<'PY'
+import torch, torchvision, diffusers, transformers, PIL, lpips
+from pathlib import Path
+for name, mod in [
+    ("torch", torch),
+    ("torchvision", torchvision),
+    ("diffusers", diffusers),
+    ("transformers", transformers),
+]:
+    path = Path(mod.__file__).resolve()
+    print(f"{name} {mod.__version__} @ {path}")
+    if ".local" in str(path):
+        raise SystemExit(f"{name} resolved under ~/.local; env is contaminated")
+print("env ok", torch.__version__)
+PY
