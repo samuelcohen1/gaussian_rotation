@@ -25,4 +25,4 @@ else
   conda env create -p .conda-env -f environment.yml
 fi
 
-.conda-env/bin/python -c "import torch, diffusers, PIL; print('env ok', torch.__version__)"
+.conda-env/bin/python -c "import torch, torchvision, diffusers, PIL, lpips; print('env ok', torch.__version__)"

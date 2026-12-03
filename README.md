@@ -14,6 +14,7 @@ Dates are the day each notebook was added. Local notebooks only read saved files
 | `geometric_latent_trajectory.ipynb` | 2026-10-15 | HiPerGator | One image, a 16 px shift, and a 15° rotation. Saves every inversion step and plots latent channels, differences, decodes, a shared PCA, and equivariance error. |
 | `geometric_latent_undo.ipynb` | 2026-10-15 | HiPerGator | Regenerates the first 5 images from the 100-image run, saves `z` and every inverted `z_hat`, and compares correlation before and after undoing the shift or rotation in latent space. |
 | `geometric_latent_undo_sweep.ipynb` | 2026-10-15 | Local or HiPerGator | Uses those five saved latent pairs. For each true perturbation, tries many hypothesized undo amounts and plots magnitude correlation and sign-bit accuracy, with a star at the true amount. |
+| `collapsed_embedding_optimization.ipynb` | 2026-12-03 | HiPerGator | Optimizes SD 1.4 CLIP embeddings for early-latent collapse (Algorithm 1), then compares full before/after generations on fixed noises. |
 
 ## Diffusion generation and inversion on HiPerGator
 
@@ -79,3 +80,5 @@ results/diffusion_inversion/run_001/latent_inverted.pt
 results/diffusion_inversion/run_001/generated_image.png
 results/diffusion_inversion/run_001/metadata.json
 ```
+
+`collapsed_embedding_optimization.ipynb` optimizes CLIP text embeddings on SD 1.4 so four fixed noises produce similar intermediate latents after five DDIM steps, then saves full before/after image grids. Run it with the `gaussian-rotation` kernel on a one-GPU notebook session. Set `SMOKE_ONLY = True` for the gradient check first. Outputs go to `results/collapsed_embedding/run_001` and are gitignored. Needs `lpips` / `torchvision` in `.conda-env` (`sbatch scripts/setup_env.slurm` if missing).

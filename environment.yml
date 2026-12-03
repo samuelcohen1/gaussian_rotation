@@ -11,9 +11,11 @@ dependencies:
   - pip
   - pip:
       - torch
+      - torchvision
       - diffusers
       - transformers
       - accelerate
       - safetensors
       - pillow
+      - lpips
       - ipykernel
